@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Auto Clipper — AI Video Clipping Tool</title>
+  <meta name="description" content="Automatically detect viral moments in videos and create short clips with styled subtitles for TikTok & YouTube Shorts">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <!-- Background Effects -->
+  <div class="bg-effects">
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+    <div class="bg-orb bg-orb-3"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <div id="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-inner">
+        <div class="logo">
+          <span class="logo-icon">✂️</span>
+          <span class="logo-text">Auto<span class="logo-accent">Clipper</span></span>
+        </div>
+        <div class="header-badge">
+          <span class="badge-dot"></span> No AI API Required
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="section-hero" class="section section-hero">
+      <div class="hero-content">
+        <h1 class="hero-title">
+          Turn Long Videos into
+          <span class="gradient-text">Viral Clips</span>
+        </h1>
+        <p class="hero-subtitle">
+          Paste a YouTube or TikTok link. We'll find the best moments, add styled subtitles, and create clips ready for upload.
+        </p>
+
+        <div class="input-container">
+          <div class="input-wrapper">
+            <div class="input-icon">🔗</div>
+            <input
+              type="text"
+              id="url-input"
+              class="url-input"
+              placeholder="Paste YouTube or TikTok URL..."
+              autocomplete="off"
+            >
+            <button id="clear-btn" class="clear-btn" style="display:none;">✕</button>
+          </div>
+
+          <div class="options-row">
+            <div class="option-group">
+              <label class="option-label">Format</label>
+              <div class="option-pills" id="format-pills">
+                <button class="pill active" data-value="vertical">📱 9:16</button>
+                <button class="pill" data-value="horizontal">🖥️ 16:9</button>
+                <button class="pill" data-value="square">⬜ 1:1</button>
+              </div>
+            </div>
+            <div class="option-group">
+              <label class="option-label">Subtitle Style</label>
+              <div class="option-pills" id="template-pills">
+                <button class="pill active" data-value="bold_impact" title="Bold Impact — MrBeast style">🅱️ Bold</button>
+                <button class="pill" data-value="neon_glow" title="Neon Glow">💡 Neon</button>
+                <button class="pill" data-value="karaoke_pop" title="Karaoke Pop">🎤 Karaoke</button>
+                <button class="pill" data-value="minimal_clean" title="Minimal Clean">✨ Minimal</button>
+                <button class="pill" data-value="street_urban" title="Street / Urban">🔥 Street</button>
+                <button class="pill" data-value="gradient_wave" title="Gradient Wave">🌊 Gradient</button>
+              </div>
+            </div>
+          </div>
+
+          <button id="process-btn" class="process-btn" disabled>
+            <span class="btn-text">🎬 Analyze & Clip</span>
+            <span class="btn-loader" style="display:none;"></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Processing Section -->
+    <section id="section-processing" class="section section-processing" style="display:none;">
+      <div class="processing-card">
+        <h2 class="processing-title" id="video-title">Processing video...</h2>
+
+        <div class="pipeline-steps">
+          <div class="pipeline-step" data-step="downloading">
+            <div class="step-icon">📥</div>
+            <div class="step-info">
+              <div class="step-label">Download Video</div>
+              <div class="step-progress"><div class="step-bar"></div></div>
+            </div>
+            <div class="step-status">⏳</div>
+          </div>
+          <div class="pipeline-step" data-step="transcribing">
+            <div class="step-icon">📝</div>
+            <div class="step-info">
+              <div class="step-label">Transcribe Audio</div>
+              <div class="step-progress"><div class="step-bar"></div></div>
+            </div>
+            <div class="step-status">⏳</div>
+          </div>
+          <div class="pipeline-step" data-step="analyzing">
+            <div class="step-icon">📊</div>
+            <div class="step-info">
+              <div class="step-label">Detect Viral Moments</div>
+              <div class="step-progress"><div class="step-bar"></div></div>
+            </div>
+            <div class="step-status">⏳</div>
+          </div>
+          <div class="pipeline-step" data-step="clipping">
+            <div class="step-icon">✂️</div>
+            <div class="step-info">
+              <div class="step-label">Create Clips</div>
+              <div class="step-progress"><div class="step-bar"></div></div>
+            </div>
+            <div class="step-status">⏳</div>
+          </div>
+          <div class="pipeline-step" data-step="subtitling">
+            <div class="step-icon">🎨</div>
+            <div class="step-info">
+              <div class="step-label">Burn Subtitles</div>
+              <div class="step-progress"><div class="step-bar"></div></div>
+            </div>
+            <div class="step-status">⏳</div>
+          </div>
+        </div>
+
+        <div class="overall-progress">
+          <div class="overall-bar" id="overall-bar"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results Section -->
+    <section id="section-results" class="section section-results" style="display:none;">
+      <div class="results-header">
+        <h2 class="results-title">
+          <span class="gradient-text" id="clips-count">0</span> Clips Found
+        </h2>
+        <div class="results-actions">
+          <div class="restyle-group">
+            <label class="option-label">Change Style:</label>
+            <select id="restyle-select" class="restyle-select">
+              <option value="bold_impact">🅱️ Bold Impact</option>
+              <option value="neon_glow">💡 Neon Glow</option>
+              <option value="karaoke_pop">🎤 Karaoke Pop</option>
+              <option value="minimal_clean">✨ Minimal Clean</option>
+              <option value="street_urban">🔥 Street / Urban</option>
+              <option value="gradient_wave">🌊 Gradient Wave</option>
+            </select>
+            <button id="restyle-btn" class="restyle-btn">Apply</button>
+          </div>
+          <button id="new-video-btn" class="new-video-btn">+ New Video</button>
+        </div>
+      </div>
+
+      <div class="clips-grid" id="clips-grid">
+        <!-- Clips will be inserted here -->
+      </div>
+    </section>
+
+    <!-- Error Display -->
+    <div id="error-toast" class="error-toast" style="display:none;">
+      <span class="error-icon">⚠️</span>
+      <span class="error-message" id="error-message"></span>
+      <button class="error-close" id="error-close">✕</button>
+    </div>
+  </div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
